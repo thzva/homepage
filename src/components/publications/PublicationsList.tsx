@@ -54,6 +54,9 @@ export default function PublicationsList({ config, publications, embedded = fals
         });
     }, [publications, searchQuery, selectedYear, selectedType]);
 
+    const reports = filteredPublications.filter(pub => pub.type === 'technical-report');
+    const papers = filteredPublications.filter(pub => pub.type !== 'technical-report');
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -187,13 +190,19 @@ export default function PublicationsList({ config, publications, embedded = fals
                     </div>
                 ) : (
                     <>
-                        {filteredPublications.filter(pub => !pub.past).map((pub, index) => (
+                        {papers.filter(pub => !pub.past).map((pub, index) => (
                             <PublicationCard compact key={pub.id} pub={pub} index={index} embedded={embedded} />
                         ))}
-                        {filteredPublications.some(pub => pub.past) && (
+                        {reports.length > 0 && (
+                            <h2 id="technical-report" className="col-span-full scroll-mt-24 text-2xl font-serif font-bold text-primary mt-10 mb-2">Technical Report</h2>
+                        )}
+                        {reports.map((pub, index) => (
+                            <PublicationCard compact key={pub.id} pub={pub} index={index} embedded={embedded} />
+                        ))}
+                        {papers.some(pub => pub.past) && (
                             <h2 className="col-span-full text-2xl font-serif font-bold text-primary mt-10 mb-2">Past Research</h2>
                         )}
-                        {filteredPublications.filter(pub => pub.past).map((pub, index) => (
+                        {papers.filter(pub => pub.past).map((pub, index) => (
                             <PublicationCard compact key={pub.id} pub={pub} index={index} embedded={embedded} />
                         ))}
                     </>

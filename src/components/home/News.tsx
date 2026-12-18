@@ -1,5 +1,6 @@
 'use client';
 
+import ReactMarkdown from 'react-markdown';
 import { motion } from 'framer-motion';
 import { useMessages } from '@/lib/i18n/useMessages';
 
@@ -28,7 +29,9 @@ export default function News({ items, title }: NewsProps) {
                 {items.map((item, index) => (
                     <div key={index} className="flex items-baseline gap-3 sm:gap-4">
                         <span className="text-neutral-600 text-[13px] tabular-nums whitespace-nowrap w-16 sm:w-18 shrink-0">{item.date}</span>
-                        <p className="text-[15px] leading-normal text-neutral-700">{item.content}</p>
+                        <div className="text-[15px] leading-normal text-neutral-700 [&_a]:text-accent [&_a]:font-medium hover:[&_a]:underline">
+                            <ReactMarkdown>{item.content}</ReactMarkdown>
+                        </div>
                     </div>
                 ))}
             </div>

@@ -3,6 +3,10 @@ date = "2026-12"
 content = "Our paper Mind2Dialogue was accepted to ICLR 2027! 🎉"
 
 [[news]]
+date = "2026-11"
+content = "We released the [Micius-Flash](https://arxiv.org/abs/2611.10015) technical report on arXiv! 🎉"
+
+[[news]]
 date = "2026-08"
 content = "Our paper DeepPersona was accepted to Findings of EMNLP 2026! 🎉"
 

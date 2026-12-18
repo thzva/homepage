@@ -370,3 +370,13 @@ main > div:has(.cat-gallery) { padding-block: 24px 12px; }
   #papers .paper-copy > div { gap: 5px; }
   #papers .resource { padding-inline: 6px; gap: 4px; }
 }
+
+.papers > [data-type="technical-report"] { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .papers [data-type="technical-report"] .paper-layout {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+}

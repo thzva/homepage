@@ -27,6 +27,7 @@ export default function PublicationCard({ pub, index, compact = false, embedded 
 
     return (
         <motion.div
+            data-type={pub.type}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1 * index }}
@@ -77,7 +78,7 @@ export default function PublicationCard({ pub, index, compact = false, embedded 
                         )}
                     </p>
                     <p className="text-xs font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                        {pub.id === "wang2025deeppersona" ? <strong>{pub.conference}</strong> : (pub.journal || pub.conference)}
+                        {pub.id === "wang2025deeppersona" ? <strong>{pub.conference}</strong> : (pub.journal || pub.conference || pub.year)}
                     </p>
 
                     {pub.description && (
