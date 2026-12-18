@@ -180,21 +180,21 @@ export default function PublicationsList({ config, publications, embedded = fals
             </div>
 
             {/* Publications Grid */}
-            <div className="space-y-6">
+            <div className="papers grid md:grid-cols-2">
                 {filteredPublications.length === 0 ? (
-                    <div className="text-center py-12 text-neutral-500">
+                    <div className="col-span-full text-center py-12 text-neutral-500">
                         {messages.publications.noResults}
                     </div>
                 ) : (
                     <>
                         {filteredPublications.filter(pub => !pub.past).map((pub, index) => (
-                            <PublicationCard key={pub.id} pub={pub} index={index} embedded={embedded} />
+                            <PublicationCard compact key={pub.id} pub={pub} index={index} embedded={embedded} />
                         ))}
                         {filteredPublications.some(pub => pub.past) && (
-                            <h2 className="text-2xl font-serif font-bold text-primary mt-10 mb-2">Past Research</h2>
+                            <h2 className="col-span-full text-2xl font-serif font-bold text-primary mt-10 mb-2">Past Research</h2>
                         )}
                         {filteredPublications.filter(pub => pub.past).map((pub, index) => (
-                            <PublicationCard key={pub.id} pub={pub} index={index} embedded={embedded} />
+                            <PublicationCard compact key={pub.id} pub={pub} index={index} embedded={embedded} />
                         ))}
                     </>
                 )}

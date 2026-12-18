@@ -128,6 +128,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   }
 
   return {
+    blog: getPageConfig<CardPageConfig>('blog', locale),
     author: localeConfig.author,
     social: localeConfig.social,
     features: localeConfig.features,

@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
@@ -31,6 +33,7 @@ type PageData =
   | { type: 'card'; id: string; config: CardPageConfig };
 
 export interface HomePageLocaleData {
+  blog: CardPageConfig | null;
   author: SiteConfig['author'];
   social: SiteConfig['social'];
   features: SiteConfig['features'];
@@ -54,7 +57,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-1">
           <Profile
@@ -121,6 +124,24 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               )}
             </section>
           ))}
+          {data.blog && data.blog.items.length > 0 && (
+            <section id="blog" className="scroll-mt-24 space-y-4">
+              <h2 className="text-2xl font-serif font-bold text-primary">{data.blog.title}</h2>
+              {data.blog.items.map(post => (
+                <a key={post.title} href={post.link} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-3 sm:gap-5 group">
+                  {post.image && <Image src={post.image} alt="" width={148} height={90}
+                    className="w-24 sm:w-36 shrink-0 rounded-md" />}
+                  <div>
+                    <span className="text-sm text-neutral-500">{post.date}</span>
+                    <h3 className="font-semibold text-primary group-hover:underline">
+                      {post.title} <ArrowUpRight size={16} className="inline" />
+                    </h3>
+                  </div>
+                </a>
+              ))}
+            </section>
+          )}
         </div>
       </div>
     </div>

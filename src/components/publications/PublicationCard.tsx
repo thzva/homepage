@@ -13,10 +13,15 @@ interface PublicationCardProps {
     pub: Publication;
     index: number;
     embedded?: boolean;
+    compact?: boolean;
 }
 
 // Publication card shared by the Publications page and the homepage's Selected Publications
-export default function PublicationCard({ pub, index, embedded = false }: PublicationCardProps) {
+export default function PublicationCard({ pub, index, compact = false, embedded = false }: PublicationCardProps) {
+    const [showAll, setShowAll] = useState(false);
+    const limit = Math.max(3, pub.authors.findIndex(author => author.isHighlighted) + 1);
+    const collapsible = compact && pub.authors.length > limit + 1;
+    const authors = collapsible && !showAll ? pub.authors.slice(0, limit) : pub.authors;
     const messages = useMessages();
     const [abstractExpanded, setAbstractExpanded] = useState(false);
 
@@ -27,21 +32,21 @@ export default function PublicationCard({ pub, index, embedded = false }: Public
             transition={{ duration: 0.4, delay: 0.1 * index }}
             className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
         >
-            <div className="flex flex-col md:flex-row gap-6">
+            <div className="paper-layout flex flex-col md:flex-row gap-6">
                 {pub.preview && (
-                    <div className="w-full md:w-48 flex-shrink-0">
+                    <div className="paper-figure w-full md:w-48 flex-shrink-0">
                         <div className="aspect-video md:aspect-[4/3] relative rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                             <Image
-                                src={`/papers/${pub.preview}`}
+                                src={`/homepage/papers/${pub.preview}`}
                                 alt={pub.title}
                                 fill
-                                className="object-cover"
+                                className="object-contain"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             />
                         </div>
                     </div>
                 )}
-                <div className="flex-grow">
+                <div className="paper-copy flex-grow">
                     <h3 className={`${embedded ? "text-base" : "text-lg"} font-semibold text-primary mb-2 leading-tight`}>
                         {pub.url ? (
                             <a href={pub.url} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
@@ -50,7 +55,7 @@ export default function PublicationCard({ pub, index, embedded = false }: Public
                         ) : pub.title}
                     </h3>
                     <p className={`${embedded ? "text-xs" : "text-sm"} text-neutral-600 dark:text-neutral-400 mb-2`}>
-                        {pub.authors.map((author, idx) => (
+                        {authors.map((author, idx) => (
                             <span key={idx}>
                                 <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${''}`}>
                                     {author.name}
@@ -61,12 +66,18 @@ export default function PublicationCard({ pub, index, embedded = false }: Public
                                 {author.isCorresponding && (
                                     <sup className={`ml-0 ${author.isHighlighted ? 'text-accent' : 'text-neutral-600 dark:text-neutral-400'}`}>†</sup>
                                 )}
-                                {idx < pub.authors.length - 1 && ', '}
+                                {idx < authors.length - 1 && ', '}
                             </span>
                         ))}
+                        {collapsible && (
+                            <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}
+                                className="ml-1 cursor-pointer text-accent hover:underline">
+                                {showAll ? 'Show less' : `+${pub.authors.length - limit} more`}
+                            </button>
+                        )}
                     </p>
                     <p className="text-xs font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                        {pub.journal || pub.conference}
+                        {pub.id === "wang2025deeppersona" ? <strong>{pub.conference}</strong> : (pub.journal || pub.conference)}
                     </p>
 
                     {pub.description && (
@@ -76,7 +87,7 @@ export default function PublicationCard({ pub, index, embedded = false }: Public
                     )}
 
                     <div className="flex flex-wrap gap-2 mt-auto">
-                        <PublicationLinks pub={pub} />
+                        <PublicationLinks pub={pub} compact={compact} />
                         {pub.abstract && (
                             <button
                                 onClick={() => setAbstractExpanded(!abstractExpanded)}

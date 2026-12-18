@@ -1,3 +1,5 @@
+import Resume from '@/components/pages/Resume';
+import SectionRedirect from '@/components/pages/SectionRedirect';
 import { notFound } from 'next/navigation';
 import { getPageConfig, getMarkdownContent, getBibtexContent } from '@/lib/content';
 import { getConfig } from '@/lib/config';
@@ -50,13 +52,20 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
   return null;
 }
 
+const redirects: Record<string, { href: string; label: string }> = {
+  awards: { href: '/cv/#awards', label: 'CV' },
+  services: { href: '/cv/', label: 'CV' },
+  blog: { href: '/#blog', label: 'Blog' },
+  miscellaneous: { href: '/my-cat/', label: 'My Cat' },
+};
+
 export function generateStaticParams() {
   const config = getConfig();
   return config.navigation
     .filter((nav) => nav.type === 'page' && nav.target !== 'about')
     .map((nav) => ({
       slug: nav.target,
-    }));
+    })).concat(Object.keys(redirects).map(slug => ({ slug })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -75,6 +84,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function DynamicPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+
+  if (redirects[slug]) return <SectionRedirect {...redirects[slug]} />;
+  if (slug === 'cv') return <Resume />;
 
   const baseConfig = getConfig();
   const runtimeI18n = getRuntimeI18nConfig(baseConfig.i18n);

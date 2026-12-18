@@ -18,9 +18,3 @@
 **Teen Programming Instructor**, E-BLOCKS Education, *Jul 2022 - Mar 2023*
 
 **Teen Programming Instructor**, Shanghai XueMa Technology Co., Ltd., *Feb 2022 - Jun 2022*
-
-## Skills
-
-- **Programming:** Python, C++, Java, JavaScript, C#, Matlab, PyTorch
-- **Tools:** SPSS, Linux, Docker, Blender
-- **Language:** English - LanguageCert Expert C1 (High Pass)

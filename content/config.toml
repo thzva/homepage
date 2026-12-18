@@ -47,31 +47,13 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
-title = "Blog"
-type = "page"
-target = "blog"
-href = "/blog"
-
-[[navigation]]
-title = "Awards"
-type = "page"
-target = "awards"
-href = "/awards"
-
-[[navigation]]
-title = "Services"
-type = "page"
-target = "services"
-href = "/services"
-
-[[navigation]]
 title = "CV"
 type = "page"
 target = "cv"
 href = "/cv"
 
 [[navigation]]
-title = "Miscellaneous"
+title = "My Cat"
 type = "page"
-target = "miscellaneous"
-href = "/miscellaneous"
+target = "my-cat"
+href = "/my-cat"

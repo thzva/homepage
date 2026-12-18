@@ -17,24 +17,24 @@ export default function SelectedPublications({ publications, title, enableOnePag
     const resolvedTitle = title || messages.home.selectedPublications;
 
     return (
-        <motion.section
+        <motion.section id="papers" className="scroll-mt-24"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
         >
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between gap-3 mb-4">
                 <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
                 <Link
                     href={enableOnePageMode ? "/#publications" : "/publications"}
                     prefetch={true}
-                    className="text-accent hover:text-accent-dark text-sm font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
+                    className="shrink-0 whitespace-nowrap text-accent hover:text-accent-dark text-sm font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
                 >
                     {messages.home.viewAll} →
                 </Link>
             </div>
-            <div className="space-y-6">
+            <div className="papers grid md:grid-cols-2 gap-3">
                 {publications.map((pub, index) => (
-                    <PublicationCard key={pub.id} pub={pub} index={index} />
+                    <PublicationCard compact key={pub.id} pub={pub} index={index} />
                 ))}
             </div>
         </motion.section>
